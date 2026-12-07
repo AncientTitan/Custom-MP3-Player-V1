@@ -125,6 +125,7 @@ This repository is intended to contain:
 - Photos of the hardware and assembly.
 - Videos demonstrating the player.
 - Project documentation and development notes.
+- Case CAD file
 
 ## Project Status
 
