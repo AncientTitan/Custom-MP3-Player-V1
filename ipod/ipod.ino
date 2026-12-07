@@ -3,27 +3,27 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
-// DFPlayer
+
 HardwareSerial mySerial(2);
 DFRobotDFPlayerMini player;
 
-// OLED
+
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_RESET -1
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
-// Potentiometer
+
 #define POT_PIN 34
 
-// Buttons
+
 #define PLAY_BUTTON 13
 #define SELECT_BUTTON 14
 #define UP_BUTTON 33
 #define DOWN_BUTTON 32
 
-// Playlist
-String songNames[] = {
+
+String songNames[] = {//List of songs
   "Self Aware",
   "Dracula",
   "Sweater Weather",
@@ -55,7 +55,7 @@ String songNames[] = {
   "Crusader",
   "Rugada",
   "No Batidao",
-  "Baila Lento"
+  "Baila Lento",
   "Billie Jean",
   "Beat it",
   "End of a beggining",
@@ -79,7 +79,7 @@ bool isPlaying = true;
 int currentVolume = 20;
 int previousVolume = -1;
 
-// Button structure
+
 struct Button {
   int pin;
   bool lastReading;
@@ -94,7 +94,6 @@ Button downBtn   = {DOWN_BUTTON, HIGH, HIGH, 0};
 
 const unsigned long debounceDelay = 50;
 
-// Detect one press per button press
 bool pressed(Button &button) {
   bool reading = digitalRead(button.pin);
 
